@@ -24,14 +24,14 @@ reference_dict = { # fields: reference pair, has short name, data ready
     "UCH250331TD": [["LSO5", "LSO6"], False, False], # no electrographic seizures recorded
     "UCH250423AV": [["RTP5", "RTP6"], True, True],
     "UCH250618MP": [["LAMY5", "LAMY6"], False, True],
-    "UCH251002HM": [["LTP5", "LTP6"], False, False],
-    "UCH251212HT": [["LAC5", "LAC6"], False, False],
-    "UCH260128JB": [["LAH5", "LAH6"], False, False],
-    "UCH260218PS": [["RAH5", "RAH6"], False, False],
-    "UCH260302MM": [["LAST5", "LAST6"], False, False],
-    "UCH260311JG": [["ROF5", "ROF6"], False, False],
-    "UCH260323KJ": [["LOF5", "LOF6"], False, False],
-    "UCH260511JE": [["LFP5", "LFP6"], False, False],
+    "UCH251002HM": [["LTP5", "LTP6"], True, True],
+    "UCH251212HT": [["LAC5", "LAC6"], False, False], # according to recon missed targeted nucleus
+    "UCH260128JB": [["LAH5", "LAH6"], True, True],
+    "UCH260218PS": [["RAH5", "RAH6"], False, False] , # according to recon missed targeted nuclei (ANT, CM)
+    "UCH260302MM": [["LAST5", "LAST6"], False, False], # according to recon missed targeted nucleus (ANT)
+    "UCH260311JG": [["ROF5", "ROF6"], False, False], # according to recon missed targeted nucleus
+    "UCH260323KJ": [["LOF5", "LOF6"], True, True],
+    "UCH260511JE": [["LFP5", "LFP6"], False, False], # according to recon missed targeted nucleus
 }
 
 def get_preop_mri(subjstr, subj_fsdir, preop_anat_path, ts1str, t1targetpath):
