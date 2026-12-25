@@ -10,10 +10,10 @@ bsprefix = "/Users/aaron/Documents/brainstorm_db/IEEG_visualization/data/"
 opsceaprefix = "/Users/aaron/Documents/MATLAB/OPSCEA-main/OPSCEADATA"
 
 reference_dict = { # fields: reference pair, has short name, data ready
-    "UCH220801DR": [None, True, True],
-    "UCH220919CV": [None, False, True],
-    "UCH230406SN": [None, True, True],
-    "UCH230719VG": [None, True, True],
+    "UCH220801DR": [["LAL5", "LAL6"], True, True],
+    "UCH220919CV": [["LHIP5", "LHIP6"], False, True],
+    "UCH230406SN": [["LTP5", "LTP6"], True, True],
+    "UCH230719VG": [["LOF5", "LOF6"], True, True],
     "UCH230823GG": [["RPT5", "RPT6"], True, True],
     "UCH240205SM": [["LOF5", "LOF6"], False, True],
     "UCH240313DR": [["LAC5", "LAC6"], False, True],
@@ -32,6 +32,13 @@ reference_dict = { # fields: reference pair, has short name, data ready
     "UCH260311JG": [["ROF5", "ROF6"], False, False], # according to recon missed targeted nucleus
     "UCH260323KJ": [["LOF5", "LOF6"], True, True],
     "UCH260511JE": [["LFP5", "LFP6"], False, False], # according to recon missed targeted nucleus
+    "UCH260615SW": [["LAMY5", "LAMY6"], True, True],
+    "UCH260624MD": [["LTP5", "LTP6"], False, False],
+    "UCH260706NS": [["LAMY5", "LAMY6"], False, False],
+    "UCH260713BB": [["LAC5", "LAC6"], False, False],
+    "UCH260720AMM": [["LAH5", "LAH6"], False, False],
+    "UCH260803DP": [["LAM5", "LAM6"], False, False],
+    "UCH260921WW": [["LAMY5", "LAMY6"], False, False],
 }
 
 def get_preop_mri(subjstr, subj_fsdir, preop_anat_path, ts1str, t1targetpath):
@@ -211,16 +218,23 @@ def do_all(fullsubj, topdir, fsdir, bsprefix, opsceaprefix, reference_dict):
 
 if __name__=="__main__":
 
-    if len(sys.argv)==3:
+    # defaults:
+    overwrite = 0
+    topdir = "/Users/aaron/Downloads/thalamic_seeg_exports/rawdata"
+    subjlist = reference_dict.keys()
+    
+    if len(sys.argv)>3:
+        overwrite = int(sys.argv[3])
+    elif len(sys.argv)>2:
         topdir = sys.argv[2]
+    elif len(sys.argv)>1:
         subjlist = [sys.argv[1]]
-    else:
-        topdir = "/Users/aaron/Downloads/thalamic_seeg_exports/rawdata"
-        if len(sys.argv)==2:
-            subjlist = [sys.argv[1]]
-        else:
-            subjlist = reference_dict.keys()
 
     for s in subjlist:
-        if reference_dict[s][2]:
-            do_all(s, topdir, fsdir, bsprefix, opsceaprefix, reference_dict)
+        if not reference_dict[s][2]:
+            print("Subject " + s + " is not marked as ready for export.  Skipping.")
+        else:
+            if os.path.isdir(os.path.join(topdir, s)) and not overwrite==1:
+                print("Skipping " + s + "...")
+            else:
+                do_all(s, topdir, fsdir, bsprefix, opsceaprefix, reference_dict)
