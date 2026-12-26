@@ -33,12 +33,15 @@ reference_dict = { # fields: reference pair, has short name, data ready
     "UCH260323KJ": [["LOF5", "LOF6"], True, True],
     "UCH260511JE": [["LFP5", "LFP6"], False, False], # according to recon missed targeted nucleus
     "UCH260615SW": [["LAMY5", "LAMY6"], True, True],
-    "UCH260624MD": [["LTP5", "LTP6"], False, False],
-    "UCH260706NS": [["LAMY5", "LAMY6"], False, False],
+    "UCH260624MD": [["LTP5", "LTP6"], False, False], # according to recon missed targeted nucleus (ANT)
+    "UCH260706NS": [["LAMY5", "LAMY6"], False, True],
     "UCH260713BB": [["LAC5", "LAC6"], False, False],
     "UCH260720AMM": [["LAH5", "LAH6"], False, False],
     "UCH260803DP": [["LAM5", "LAM6"], False, False],
     "UCH260921WW": [["LAMY5", "LAMY6"], False, False],
+    "UCH261109CT": [[], False, False],
+    "UCH261116BS": [[], False, False], # only 1 seizure
+    "UCH261123GB": [[], False, False],
 }
 
 def get_preop_mri(subjstr, subj_fsdir, preop_anat_path, ts1str, t1targetpath):
@@ -231,10 +234,13 @@ if __name__=="__main__":
         subjlist = [sys.argv[1]]
 
     for s in subjlist:
-        if not reference_dict[s][2]:
-            print("Subject " + s + " is not marked as ready for export.  Skipping.")
-        else:
-            if os.path.isdir(os.path.join(topdir, s)) and not overwrite==1:
-                print("Skipping " + s + "...")
+        try:
+            if not reference_dict[s][2]:
+                print("Subject " + s + " is not marked as ready for export.  Skipping.")
             else:
-                do_all(s, topdir, fsdir, bsprefix, opsceaprefix, reference_dict)
+                if os.path.isdir(os.path.join(topdir, "sub-"+s)) and not overwrite==1:
+                    print(s + " is already present. Skipping... ")
+                else:
+                    do_all(s, topdir, fsdir, bsprefix, opsceaprefix, reference_dict)
+        except KeyError:
+            print("Subject " + s + " not recognized.  Quitting.")
