@@ -35,9 +35,9 @@ reference_dict = { # fields: reference pair, has short name, data ready
     "UCH260615SW": [["LAMY5", "LAMY6"], True, True],
     "UCH260624MD": [["LTP5", "LTP6"], False, False], # according to recon missed targeted nucleus (ANT)
     "UCH260706NS": [["LAMY5", "LAMY6"], False, True],
-    "UCH260713BB": [["LAC5", "LAC6"], False, False],
-    "UCH260720AMM": [["LAH5", "LAH6"], False, False],
-    "UCH260803DP": [["LAM5", "LAM6"], False, False],
+    "UCH260713BB": [["LAC5", "LAC6"], False, False], # multifocal onsets, many contralateral to side of thalamic leads
+    "UCH260720AMM": [["LAH5", "LAH6"], False, False], # needs thalamic recon
+    "UCH260803DP": [["LAM5", "LAM6"], True, True],
     "UCH260921WW": [["LAMY5", "LAMY6"], False, False],
     "UCH261109CT": [[], False, False],
     "UCH261116BS": [[], False, False], # only 1 seizure
