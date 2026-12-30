@@ -36,7 +36,7 @@ reference_dict = { # fields: reference pair, has short name, data ready
     "UCH260624MD": [["LTP5", "LTP6"], False, False], # according to recon missed targeted nucleus (ANT)
     "UCH260706NS": [["LAMY5", "LAMY6"], False, True],
     "UCH260713BB": [["LAC5", "LAC6"], False, False], # multifocal onsets, many contralateral to side of thalamic leads
-    "UCH260720AMM": [["LAH5", "LAH6"], False, False], # needs thalamic recon
+    "UCH260720AMM": [["LAH5", "LAH6"], True, True],
     "UCH260803DP": [["LAM5", "LAM6"], True, True],
     "UCH260921WW": [["LAMY5", "LAMY6"], False, False],
     "UCH261109CT": [[], False, False],
@@ -182,9 +182,9 @@ def get_recon_pdf(subj_opsceadir, shortsubj, postop_ieeg_path, subjstr):
 
 def do_all(fullsubj, topdir, fsdir, bsprefix, opsceaprefix, reference_dict):
     if reference_dict[fullsubj][1]: # has short name
-        shortsubj = fullsubj[:3] + fullsubj[-2:]
+        shortsubj = fullsubj[:3] + fullsubj[9:]
     else:
-        shortsubj = fullsubj[:3] + fullsubj[-2:] + fullsubj[3:9]
+        shortsubj = fullsubj[:3] + fullsubj[9:] + fullsubj[3:9]
     subjstr = "sub-" + fullsubj
     subj_fsdir = os.path.join(fsdir, shortsubj)
     subj_opsceadir = os.path.join(opsceaprefix, shortsubj)
